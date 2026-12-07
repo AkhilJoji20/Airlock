@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airlock"
+version = "0.1.0"
+description = "Sandboxed installer for Python packages: install-time containment of malicious packages"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Akhil Joji" }]
+requires-python = ">=3.10"
+dependencies = ["packaging>=23"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+airlock = "airlock.cli:main"
+
+[tool.setuptools]
+packages = ["airlock"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
